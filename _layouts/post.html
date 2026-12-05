@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign mins = words | divided_by: 200 | plus: 1 -%}
+<article class="article wrap-narrow" lang="{{ page.lang | default: 'it' }}">
+  <a class="back" href="/blog/" data-i="back">← Tutti gli articoli</a>
+  <div class="meta"><span>{{ page.date | date: '%d/%m/%Y' }}</span><span>·</span><span>{{ mins }} min</span>
+    {% for t in page.tags %}<a class="tagchip" href="/blog/#{{ t | downcase }}">#{{ t }}</a>{% endfor %}</div>
+  <h1 class="a-title">{{ page.title }}</h1>
+  {% if page.description %}<p class="a-lead">{{ page.description }}</p>{% endif %}
+  {% if page.image %}<img class="a-cover" src="{{ page.image }}" alt="">{% endif %}
+  <div class="prose">
+    {{ content }}
+  </div>
+  <div class="a-foot">
+    <span data-i="sign">Lorenzo · ichub</span>
+    <a class="btn btn-g" href="mailto:{{ site.email }}?subject={{ page.title | url_encode }}"><span data-i="discuss">Ne parliamo?</span><span class="arr">→</span></a>
+  </div>
+  <nav class="a-nav">
+    {% if page.previous %}<a href="{{ page.previous.url }}"><small data-i="prev">Precedente</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="nx" href="{{ page.next.url }}"><small data-i="next">Successivo</small>{{ page.next.title }}</a>{% endif %}
+  </nav>
+</article>
