@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05070f">
+{% seo %}
+{% feed_meta %}
+<link rel="icon" type="image/png" href="{% include img-favicon.txt %}">
+<link rel="apple-touch-icon" href="{% include img-mark.txt %}">
+<link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%s' }}">
+</head>
+<body class="{{ page.body_class | default: 'inner' }}">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="grid-floor" aria-hidden="true"></div>
+<div class="aura a1" aria-hidden="true"></div><div class="aura a2" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+
+<header id="hd">
+  <nav class="wrap">
+    <a href="/" class="logo" aria-label="ichub · Innovation Consulting HUB">
+      <img src="{% include img-mark.txt %}" alt="" width="46" height="30">
+      <span>ichub<small>Innovation Consulting HUB</small></span>
+    </a>
+    <div class="links">
+      <a href="/#cosa" data-i="nav1">Cosa faccio</a>
+      <a href="/blog/" data-i="navblog">Blog</a>
+      <a href="/#instagram">Instagram</a>
+      <a href="/#contatti" data-i="nav4">Contatti</a>
+    </div>
+    <div class="nav-r">
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button data-l="it" class="on">IT</button><button data-l="en">EN</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+{{ content }}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="brand-foot"><img src="{% include img-mark.txt %}" alt="" width="92" height="60"><span class="wm">Innovation<b>Consulting</b>HUB</span></div>
+      <span>© {{ site.time | date: '%Y' }} ichub · <span data-i="nonprofit">sito personale senza finalità commerciali</span></span></div>
+    <div class="fl">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="/blog/">Blog</a>
+      <a href="/blog/feed.xml">RSS</a>
+      <a href="/note-legali/" data-i="legal">Note legali</a>
+      <a href="/privacy/" data-i="priv">Privacy</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>
