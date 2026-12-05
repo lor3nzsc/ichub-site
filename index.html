@@ -1,0 +1,98 @@
+---
+layout: default
+body_class: home
+title: AI, dati e agenti intelligenti
+---
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow rv"><span class="dot"></span><span data-i="eye">AI · Dati · Agenti autonomi</span></div>
+      <h1 class="rv d1"><span data-i="h1a">L'intelligenza</span><br><span class="gt" data-i="h1b">che lavora con te.</span><br><span class="rot" id="rot"></span></h1>
+      <p class="lead rv d2" data-i="lead">Progetto e porto in produzione agenti AI, piattaforme dati e automazioni che trasformano informazioni sparse in decisioni rapide. Niente demo fini a se stesse: sistemi che funzionano il lunedì mattina.</p>
+      <div class="cta rv d3">
+        <a class="btn btn-p" href="/blog/"><span data-i="ctablog">Leggi il blog</span><span class="arr">→</span></a>
+        <a class="btn btn-g" href="#cosa"><span data-i="cta2">Esplora</span><span class="arr">↓</span></a>
+      </div>
+    </div>
+    <div class="console rv d2" aria-label="Simulazione di un agente AI al lavoro">
+      <div class="c-top"><i></i><i></i><i></i><span>ichub://agent · live</span></div>
+      <div class="c-body" id="cb"></div>
+    </div>
+  </div>
+
+  <div class="marq" aria-hidden="true"><div class="marq-t" id="mq"></div></div>
+
+  <section id="cosa">
+    <div class="wrap">
+      <div class="tag rv" data-i="t1">// 01 — Cosa faccio</div>
+      <h2 class="rv d1" data-i="h2a">Dall'idea all'agente in produzione.</h2>
+      <p class="sub rv d2" data-i="s2a">Quattro aree, un unico obiettivo: mettere l'intelligenza artificiale dove produce valore misurabile.</p>
+      <div class="cards">
+        <article class="card rv"><span class="n">01</span>
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 15.5h6M2 12h3M19 12h3"/></svg></div>
+          <h3 data-i="c1h">Agenti AI</h3><p data-i="c1p">Sistemi multi-agente che leggono, ragionano e agiscono sui tuoi processi, con controlli umani dove servono.</p></article>
+        <article class="card rv d1"><span class="n">02</span>
+          <div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></div>
+          <h3 data-i="c2h">Data &amp; Analytics</h3><p data-i="c2p">Piattaforme dati cloud e on-premise, modelli semantici e dashboard: la base solida su cui l'AI può ragionare.</p></article>
+        <article class="card rv d2"><span class="n">03</span>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 17h6M14 17h6M10 7h10"/><circle cx="14" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></div>
+          <h3 data-i="c3h">Automazione</h3><p data-i="c3p">Flussi che si integrano con i sistemi esistenti e tolgono il lavoro ripetitivo dalle scrivanie delle persone.</p></article>
+        <article class="card rv d3"><span class="n">04</span>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div>
+          <h3 data-i="c4h">Strategia AI</h3><p data-i="c4p">Dove conviene usare l'AI, dove no, con quali rischi e quali regole: una roadmap concreta, non un elenco di buzzword.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodo">
+    <div class="wrap">
+      <div class="tag rv" data-i="t2">// 02 — Metodo</div>
+      <h2 class="rv d1" data-i="h2b">Prototipo veloce. Produzione seria.</h2>
+      <div class="flow">
+        <div class="step rv"><div class="node">01</div><h4 data-i="f1h">Ascolto</h4><p data-i="f1p">Processi, dati e vincoli reali, prima di qualsiasi modello.</p></div>
+        <div class="step rv d1"><div class="node">02</div><h4 data-i="f2h">Prototipo</h4><p data-i="f2p">Un agente funzionante sui tuoi dati, da provare subito.</p></div>
+        <div class="step rv d2"><div class="node">03</div><h4 data-i="f3h">Produzione</h4><p data-i="f3p">Sicurezza, governance, monitoraggio e costi sotto controllo.</p></div>
+        <div class="step rv d3"><div class="node">04</div><h4 data-i="f4h">Evoluzione</h4><p data-i="f4p">L'agente impara dal feedback e cresce con l'organizzazione.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="tag rv" data-i="t5">// 03 — Blog</div>
+          <h2 class="rv d1" data-i="h2d">Appunti dal futuro prossimo.</h2>
+          <p class="sub rv d2" data-i="s2d">Articoli su AI, dati, cloud e tecnologie emergenti: idee, prove sul campo e lezioni imparate.</p>
+        </div>
+        <a class="btn btn-g rv" href="/blog/"><span data-i="allposts">Tutti gli articoli</span><span class="arr">→</span></a>
+      </div>
+      {% if site.posts.size > 0 %}
+      <div class="posts">
+        {% for post in site.posts limit: site.home_posts %}{% include post-card.html post=post %}{% endfor %}
+      </div>
+      {% else %}
+      <div class="empty rv"><span class="k-u">›</span> <span data-i="noposts">I primi articoli sono in arrivo.</span></div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% include instagram.html %}
+
+  <section id="visione" class="mani">
+    <div class="wrap">
+      <div class="tag" data-i="t3">// 05 — Visione</div>
+      <p id="mani" data-i="mani">L'AI non sostituisce le persone. Toglie il rumore, perché possano dedicarsi a ciò che conta.</p>
+    </div>
+  </section>
+
+  <section id="contatti">
+    <div class="wrap">
+      <div class="contact rv">
+        <div class="tag" data-i="t4">// 06 — Contatti</div>
+        <h2 data-i="h2c">Hai un processo che merita un agente?</h2>
+        <p class="sub" data-i="s2c">Raccontami il problema: in una conversazione capiamo se l'AI è la risposta giusta.</p>
+        <a class="btn btn-p" href="mailto:{{ site.email }}"><span data-i="cta3">Scrivimi</span><span class="arr">→</span></a><br>
+        <a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </div>
+    </div>
+  </section>
