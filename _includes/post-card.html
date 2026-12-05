@@ -1,0 +1,16 @@
+{%- assign p = include.post -%}
+{%- assign words = p.content | strip_html | number_of_words -%}
+{%- assign mins = words | divided_by: 200 | plus: 1 -%}
+{%- assign hue = p.title | size | times: 37 | modulo: 3 -%}
+<a class="post rv" href="{{ p.url }}" data-tags="{{ p.tags | join: ',' | downcase }}">
+  <div class="cover cv{{ hue }}">
+    {%- if p.image -%}<img src="{{ p.image }}" alt="" loading="lazy">{%- else -%}
+    <span class="glyph">{{ p.tags.first | default: 'ichub' | slice: 0, 2 | upcase }}</span>{%- endif -%}
+  </div>
+  <div class="pbody">
+    <div class="meta"><span>{{ p.date | date: '%d/%m/%Y' }}</span><span>·</span><span>{{ mins }} min</span>{% if p.lang == 'en' %}<span class="pill">EN</span>{% endif %}</div>
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.description | default: p.excerpt | strip_html | truncate: 150 }}</p>
+    <div class="ptags">{% for t in p.tags limit: 3 %}<span>#{{ t }}</span>{% endfor %}</div>
+  </div>
+</a>
