@@ -1,0 +1,27 @@
+---
+layout: default
+title: Blog
+description: Articoli su intelligenza artificiale, dati, cloud e tecnologie emergenti.
+---
+<section class="blog-top">
+  <div class="wrap">
+    <div class="tag" data-i="t5b">// Blog</div>
+    <h1 class="page-h"><span data-i="bh1">Appunti dal</span> <span class="gt" data-i="bh2">futuro prossimo.</span></h1>
+    <p class="sub" data-i="s2d">Articoli su AI, dati, cloud e tecnologie emergenti: idee, prove sul campo e lezioni imparate.</p>
+    {%- assign alltags = site.tags | sort -%}
+    {% if alltags.size > 0 %}
+    <div class="filters" role="group" aria-label="Filtra per tema">
+      <button class="chip on" data-f="" data-i="all">Tutti</button>
+      {% for t in alltags %}<button class="chip" data-f="{{ t[0] | downcase }}">#{{ t[0] }} <small>{{ t[1].size }}</small></button>{% endfor %}
+    </div>
+    {% endif %}
+    {% if site.posts.size > 0 %}
+    <div class="posts">
+      {% for post in site.posts %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+    {% else %}
+    <div class="empty"><span class="k-u">›</span> <span data-i="noposts">I primi articoli sono in arrivo.</span></div>
+    {% endif %}
+    <p class="rss"><a href="/blog/feed.xml">RSS feed</a></p>
+  </div>
+</section>
