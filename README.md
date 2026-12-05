@@ -71,5 +71,3 @@ Write the article wherever you like and ask Claude to publish it.
 | `assets/blog/`, `assets/instagram/` | immagini |
 | `index.html`, `blog/`, `note-legali.html`, `privacy.html` | pagine |
 | `_layouts/`, `_includes/`, `assets/css/`, `assets/js/` | grafica e funzionamento: non serve toccarli |
-# ichub-site
-Sito personale www.ichub.it – ichub Innovation Consulting HUB (blog, GitHub Pages)
