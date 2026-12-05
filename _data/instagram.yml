@@ -1,0 +1,12 @@
+# ============================================================
+#  Vetrina Instagram del sito (massimo 6 post mostrati, in ordine).
+#  Per aggiungere un post copia il blocco di esempio qui sotto,
+#  togli i # all'inizio delle righe e compila:
+#    image:   immagine caricata nella cartella assets/instagram/
+#    link:    indirizzo del post su Instagram
+#    caption: breve testo che compare al passaggio del mouse
+# ============================================================
+
+# - image: /assets/instagram/2026-12-esempio.jpg
+#   link: https://www.instagram.com/p/CODICE_DEL_POST/
+#   caption: Titolo breve del post
