@@ -1,0 +1,43 @@
+# ============================================================
+#  ichub – Innovation Consulting HUB · www.ichub.it
+#  Impostazioni del sito. Dopo una modifica il sito si aggiorna
+#  da solo in 1-2 minuti.
+# ============================================================
+
+title: ichub
+tagline: Innovation Consulting HUB
+description: >-
+  ichub – Innovation Consulting HUB: intelligenza artificiale applicata,
+  agenti AI, piattaforme dati e automazione. Blog su temi tecnologici.
+url: https://www.ichub.it
+lang: it_IT
+email: info@ichub.it
+
+# ---- Instagram ---------------------------------------------
+# Scrivi qui il nome utente, senza @ (esempio: mio_profilo).
+# Finché resta vuoto, il sito mostra "profilo in arrivo".
+instagram_username: ""
+
+# ---- Blog --------------------------------------------------
+# Quanti articoli mostrare in home
+home_posts: 3
+
+# ---- Impostazioni tecniche (non serve toccarle) ------------
+permalink: /blog/:year/:month/:title/
+timezone: Europe/Rome
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+feed:
+  path: blog/feed.xml
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude:
+  - README.md
+  - _templates
