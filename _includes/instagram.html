@@ -1,0 +1,38 @@
+{%- assign ig = site.instagram_username -%}
+{%- assign shots = site.data.instagram -%}
+<section id="instagram">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="tag rv" data-i="t6">// 04 — Instagram</div>
+        <h2 class="rv d1" data-i="h2e">Dietro le quinte, in formato breve.</h2>
+        <p class="sub rv d2" data-i="s2e">Esperimenti, eventi e idee in pillole. Una selezione dei post, aggiornata a mano.</p>
+      </div>
+      {% if ig != "" %}<a class="btn btn-p rv" href="https://www.instagram.com/{{ ig }}/" rel="noopener" target="_blank"><span>@{{ ig }}</span><span class="arr">↗</span></a>{% endif %}
+    </div>
+
+    {% if shots and shots.size > 0 %}
+    <div class="ig-grid">
+      {% for s in shots limit: 6 %}
+      <a class="ig rv" href="{{ s.link }}" rel="noopener" target="_blank">
+        <img src="{{ s.image }}" alt="{{ s.caption | escape }}" loading="lazy">
+        <span class="ig-cap">{{ s.caption }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="ig-empty rv">
+      <div class="ig-ring"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1"/></svg></div>
+      <div>
+        {% if ig != "" %}
+        <h3>@{{ ig }}</h3>
+        <p data-i="igfollow">I primi post selezionati arriveranno qui. Intanto seguimi su Instagram.</p>
+        {% else %}
+        <h3 data-i="igsoon">Profilo Instagram in arrivo</h3>
+        <p data-i="igsoonp">Questa sezione mostrerà una selezione dei post appena il profilo sarà attivo.</p>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
