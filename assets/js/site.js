@@ -5,6 +5,8 @@ const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySe
 
 /* ---------- testi IT/EN dell'interfaccia ---------- */
 const EN = {
+  pnl:"From data to decision",p1h:"Data",p1p:"Cloud and on-premise systems",p2h:"Platform",p2p:"Semantic models and dashboards",
+  p3h:"AI agents",p3p:"Read, reason and act on processes",p4h:"Human control",p4p:"Approval at the steps that matter",
   nav1:"What I do",navblog:"Blog",nav4:"Contact",eye:"AI · Data · Autonomous agents",
   h1a:"Intelligence",h1b:"that works with you.",
   lead:"I design and ship AI agents, data platforms and automations that turn scattered information into fast decisions. No demos for their own sake: systems that work on Monday morning.",
@@ -30,9 +32,6 @@ const EN = {
 };
 const IT = {}; $$('[data-i]').forEach(e=>{ if(!(e.dataset.i in IT)) IT[e.dataset.i]=e.textContent; });
 const T = {it:IT, en:EN};
-const W = {it:["agenti","dati","decisioni","automazione","futuro"],en:["agents","data","decisions","automation","future"]};
-const MQ = {it:["Agenti AI","Multi-agent","RAG","Data platform","Analytics","Automazione","LLM","Governance AI","Cloud","Prompt engineering"],
-            en:["AI agents","Multi-agent","RAG","Data platform","Analytics","Automation","LLM","AI governance","Cloud","Prompt engineering"]};
 let lang='it';
 try{ const s=localStorage.getItem('ichub-lang'); if(s==='it'||s==='en') lang=s; else if(!navigator.language.startsWith('it')) lang='en'; }catch(e){}
 
@@ -41,8 +40,7 @@ function setLang(l){
   $$('[data-i]').forEach(e=>{ const v=T[l][e.dataset.i]; if(v) e.textContent=v; });
   $$('[data-lang]').forEach(d=>d.classList.toggle('show', d.dataset.lang===l));
   $$('.lang button').forEach(b=>b.classList.toggle('on', b.dataset.l===l));
-  const mq=$('#mq'); if(mq){ mq.innerHTML=MQ[l].map(x=>'<span>'+x+'</span>').join(''); }
-  splitMani(); wi=0; tick(); play();
+  
   try{ localStorage.setItem('ichub-lang',l); }catch(e){}
 }
 $$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
@@ -53,57 +51,6 @@ function openMenu(o){ menu.classList.toggle('open',o); burger.setAttribute('aria
 burger.onclick=()=>openMenu(!menu.classList.contains('open'));
 $$('a',menu).forEach(a=>a.addEventListener('click',()=>openMenu(false)));
 addEventListener('keydown',e=>{ if(e.key==='Escape' && menu.classList.contains('open')){ openMenu(false); burger.focus(); } });
-
-/* ---------- parola che si scrive da sola ---------- */
-const rot=$('#rot'); let wi=0, rt, sw;
-function tick(){
-  if(!rot) return;
-  clearTimeout(rt); clearTimeout(sw); rot.classList.add('out');
-  sw=setTimeout(()=>{ rot.textContent=W[lang][wi++%W[lang].length]; rot.classList.remove('out'); },200);
-  rt=setTimeout(tick,2800);
-}
-
-/* ---------- console dell'agente ---------- */
-const S = {
- it:[["u","› utente: confronta le vendite del trimestre con il budget e segnala le anomalie"],
-     ["a","◇ agente.planner  → scompongo la richiesta in 3 passi"],
-     ["t","  ├─ data.connector   leggo vendite e budget"],["bar"],
-     ["t","  ├─ analytics.model  calcolo scostamenti per area"],
-     ["t","  └─ reviewer         verifico coerenza dei risultati"],
-     ["a","◇ agente.insight  → 2 aree fuori soglia, 1 trend da monitorare"],
-     ["ok","✔ report pronto · in attesa di approvazione umana"]],
- en:[["u","› user: compare this quarter's sales with budget and flag anomalies"],
-     ["a","◇ agent.planner   → splitting the request into 3 steps"],
-     ["t","  ├─ data.connector   reading sales and budget"],["bar"],
-     ["t","  ├─ analytics.model  computing variances by area"],
-     ["t","  └─ reviewer         checking result consistency"],
-     ["a","◇ agent.insight   → 2 areas out of range, 1 trend to watch"],
-     ["ok","✔ report ready · awaiting human approval"]]
-};
-const cb=$('#cb'); let run=0; const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function play(){
-  if(!cb) return;
-  const id=++run; cb.innerHTML='';
-  for(const [k,txt] of S[lang]){
-    if(id!==run) return;
-    if(k==='bar'){ const d=document.createElement('div'); d.className='bar'; d.innerHTML='<b></b>'; cb.appendChild(d);
-      await wait(60); d.firstChild.style.width='100%'; await wait(1300); continue; }
-    const d=document.createElement('div'); d.className='l k-'+k; cb.appendChild(d);
-    if(RM){ d.textContent=txt; continue; }
-    for(let i=1;i<=txt.length;i++){ if(id!==run) return; d.textContent=txt.slice(0,i); await wait(k==='u'?22:12); }
-    await wait(380);
-  }
-}
-
-/* ---------- manifesto ---------- */
-const mani=$('#mani');
-function splitMani(){ if(!mani) return; mani.innerHTML=T[lang].mani.split(' ').map(w=>'<span class="w">'+w+'</span>').join(' '); litMani(); }
-function litMani(){
-  if(!mani) return;
-  const ws=mani.querySelectorAll('.w'), r=mani.getBoundingClientRect(), vh=innerHeight;
-  const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(vh*.6)));
-  ws.forEach((w,i)=>w.classList.toggle('lit', RM || i<p*ws.length));
-}
 
 /* ---------- filtro articoli per tema ---------- */
 function filter(f){
@@ -117,34 +64,7 @@ if($('.filters') && location.hash) filter(decodeURIComponent(location.hash.slice
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }),{threshold:.12});
 $$('.rv').forEach(e=>io.observe(e));
 const hd=$('#hd');
-addEventListener('scroll',()=>{ hd.classList.toggle('scrolled',scrollY>20); litMani(); },{passive:true});
+addEventListener('scroll',()=>{ hd.classList.toggle('scrolled',scrollY>20); },{passive:true});
 hd.classList.toggle('scrolled',scrollY>20);
-const glow=$('#glow'); const mouse={x:-999,y:-999};
-addEventListener('pointermove',e=>{ glow.style.left=e.clientX+'px'; glow.style.top=e.clientY+'px'; mouse.x=e.clientX; mouse.y=e.clientY; },{passive:true});
-$$('.card,.post').forEach(c=>c.addEventListener('pointermove',e=>{ const r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); }));
-
-/* ---------- rete neurale animata ---------- */
-const cv=$('#net'), cx=cv.getContext('2d'); let P=[], dpr=Math.min(devicePixelRatio||1,2), Wd, Ht; const pulses=[];
-const dense = document.body.classList.contains('home') ? 14000 : 26000;
-function size(){ Wd=innerWidth; Ht=innerHeight; cv.width=Wd*dpr; cv.height=Ht*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
-  const n=Math.round(Math.min(110, Wd*Ht/dense));
-  P=Array.from({length:n},()=>({x:Math.random()*Wd,y:Math.random()*Ht,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.6,h:Math.random()<.5?0:1})); }
-function frame(){
-  cx.clearRect(0,0,Wd,Ht); const L=140;
-  for(let i=0;i<P.length;i++){ const a=P[i];
-    if(!RM){ a.x+=a.vx; a.y+=a.vy; if(a.x<0||a.x>Wd)a.vx*=-1; if(a.y<0||a.y>Ht)a.vy*=-1;
-      const dx=a.x-mouse.x, dy=a.y-mouse.y, d=Math.hypot(dx,dy); if(d<160&&d>0){ a.x+=dx/d*.8; a.y+=dy/d*.8; } }
-    for(let j=i+1;j<P.length;j++){ const b=P[j], d=Math.hypot(a.x-b.x,a.y-b.y);
-      if(d<L){ cx.strokeStyle='rgba(120,150,255,'+(1-d/L)*.22+')'; cx.lineWidth=.7; cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke();
-        if(!RM && Math.random()<.0007) pulses.push({a,b,t:0}); } } }
-  for(const a of P){ cx.fillStyle=a.h?'rgba(0,240,255,.85)':'rgba(168,85,247,.85)'; cx.beginPath(); cx.arc(a.x,a.y,a.r,0,7); cx.fill(); }
-  for(let k=pulses.length-1;k>=0;k--){ const p=pulses[k]; p.t+=.025; if(p.t>=1){ pulses.splice(k,1); continue; }
-    const x=p.a.x+(p.b.x-p.a.x)*p.t, y=p.a.y+(p.b.y-p.a.y)*p.t;
-    cx.fillStyle='#b6ff3b'; cx.shadowColor='#b6ff3b'; cx.shadowBlur=12; cx.beginPath(); cx.arc(x,y,2,0,7); cx.fill(); cx.shadowBlur=0; }
-  if(!RM && !document.hidden) requestAnimationFrame(frame);
-}
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden && !RM) frame(); });
-addEventListener('resize',()=>{ size(); if(RM) frame(); });
-
-size(); frame(); setLang(lang);
+setLang(lang);
 })();
