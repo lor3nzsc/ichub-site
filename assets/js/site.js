@@ -47,6 +47,13 @@ function setLang(l){
 }
 $$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
+/* ---------- menu mobile ---------- */
+const burger=$('.burger'), menu=$('#menu');
+function openMenu(o){ menu.classList.toggle('open',o); burger.setAttribute('aria-expanded',o); }
+burger.onclick=()=>openMenu(!menu.classList.contains('open'));
+$$('a',menu).forEach(a=>a.addEventListener('click',()=>openMenu(false)));
+addEventListener('keydown',e=>{ if(e.key==='Escape' && menu.classList.contains('open')){ openMenu(false); burger.focus(); } });
+
 /* ---------- parola che si scrive da sola ---------- */
 const rot=$('#rot'); let wi=0, ci=0, del=false;
 function tick(){

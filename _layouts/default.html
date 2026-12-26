@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%s' }}">
 </head>
 <body class="{{ page.body_class | default: 'inner' }}">
+<a class="skip" href="#top">Vai al contenuto · Skip to content</a>
 <canvas id="net" aria-hidden="true"></canvas>
 <div class="grid-floor" aria-hidden="true"></div>
 <div class="aura a1" aria-hidden="true"></div><div class="aura a2" aria-hidden="true"></div>
@@ -23,7 +24,7 @@
       <img src="{% include img-mark.txt %}" alt="" width="46" height="30">
       <span>ichub<small>Innovation Consulting HUB</small></span>
     </a>
-    <div class="links">
+    <div class="links" id="menu">
       <a href="/#cosa" data-i="nav1">Cosa faccio</a>
       <a href="/blog/" data-i="navblog">Blog</a>
       <a href="/#instagram">Instagram</a>
@@ -33,6 +34,7 @@
       <div class="lang" role="group" aria-label="Lingua / Language">
         <button data-l="it" class="on">IT</button><button data-l="en">EN</button>
       </div>
+      <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
 </header>
