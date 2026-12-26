@@ -297,3 +297,4 @@ h2+.cards,h2+.flow{margin-top:3rem}
   .rot{transition:opacity .2s ease!important}
 }
 .hero h1 .gt{display:block;text-wrap:balance}
+.hero h1 .gt+br{display:none}
