@@ -348,3 +348,4 @@ section[id]{border-top:1px solid var(--line)}
 @media (max-width:760px){.cards{grid-template-columns:1fr}}
 @media (max-width:600px){section{padding:64px 0}.hero{padding:112px 0 64px}.panel li{grid-template-columns:1fr;gap:.2rem}.card{padding:1.5rem}.contact{padding:2rem 1.4rem}.flow{row-gap:2rem}}
 .hero h1 .gt{display:block;text-wrap:balance}
+.page-h{font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.1}
