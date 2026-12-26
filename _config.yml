@@ -41,3 +41,6 @@ defaults:
 exclude:
   - README.md
   - _templates
+
+twitter:
+  card: summary_large_image

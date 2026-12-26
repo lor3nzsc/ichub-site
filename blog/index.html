@@ -5,7 +5,6 @@ description: Articoli su intelligenza artificiale, dati, cloud e tecnologie emer
 ---
 <section class="blog-top">
   <div class="wrap">
-    <div class="tag" data-i="t5b">// Blog</div>
     <h1 class="page-h"><span data-i="bh1">Appunti dal</span> <span class="gt" data-i="bh2">futuro prossimo.</span></h1>
     <p class="sub" data-i="s2d">Articoli su AI, dati, cloud e tecnologie emergenti: idee, prove sul campo e lezioni imparate.</p>
     {%- assign alltags = site.tags | sort -%}
@@ -17,7 +16,7 @@ description: Articoli su intelligenza artificiale, dati, cloud e tecnologie emer
     {% endif %}
     {% if site.posts.size > 0 %}
     <div class="posts">
-      {% for post in site.posts %}{% include post-card.html post=post %}{% endfor %}
+      {% for post in site.posts %}{% include post-card.html post=post h="h2" %}{% endfor %}
     </div>
     {% else %}
     <div class="empty"><span class="k-u">›</span> <span data-i="noposts">I primi articoli sono in arrivo.</span></div>

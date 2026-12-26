@@ -41,8 +41,8 @@ function setLang(l){
   $$('[data-i]').forEach(e=>{ const v=T[l][e.dataset.i]; if(v) e.textContent=v; });
   $$('[data-lang]').forEach(d=>d.classList.toggle('show', d.dataset.lang===l));
   $$('.lang button').forEach(b=>b.classList.toggle('on', b.dataset.l===l));
-  const mq=$('#mq'); if(mq){ const it=MQ[l].concat(MQ[l]); mq.innerHTML=it.map(x=>'<span>'+x+'</span>').join(''); }
-  splitMani(); wi=0; play();
+  const mq=$('#mq'); if(mq){ mq.innerHTML=MQ[l].map(x=>'<span>'+x+'</span>').join(''); }
+  splitMani(); wi=0; tick(); play();
   try{ localStorage.setItem('ichub-lang',l); }catch(e){}
 }
 $$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
@@ -55,14 +55,12 @@ $$('a',menu).forEach(a=>a.addEventListener('click',()=>openMenu(false)));
 addEventListener('keydown',e=>{ if(e.key==='Escape' && menu.classList.contains('open')){ openMenu(false); burger.focus(); } });
 
 /* ---------- parola che si scrive da sola ---------- */
-const rot=$('#rot'); let wi=0, ci=0, del=false;
+const rot=$('#rot'); let wi=0, rt, sw;
 function tick(){
   if(!rot) return;
-  const w=W[lang][wi%W[lang].length];
-  if(RM){ rot.textContent='// '+w; wi++; return setTimeout(tick,2200); }
-  if(!del){ ci++; rot.textContent='// '+w.slice(0,ci); if(ci===w.length){ del=true; return setTimeout(tick,1600);} }
-  else{ ci--; rot.textContent='// '+w.slice(0,ci); if(ci===0){ del=false; wi++; } }
-  setTimeout(tick, del?45:90);
+  clearTimeout(rt); clearTimeout(sw); rot.classList.add('out');
+  sw=setTimeout(()=>{ rot.textContent=W[lang][wi++%W[lang].length]; rot.classList.remove('out'); },200);
+  rt=setTimeout(tick,2800);
 }
 
 /* ---------- console dell'agente ---------- */
@@ -95,7 +93,6 @@ async function play(){
     for(let i=1;i<=txt.length;i++){ if(id!==run) return; d.textContent=txt.slice(0,i); await wait(k==='u'?22:12); }
     await wait(380);
   }
-  await wait(4200); if(id===run) play();
 }
 
 /* ---------- manifesto ---------- */
@@ -144,9 +141,10 @@ function frame(){
   for(let k=pulses.length-1;k>=0;k--){ const p=pulses[k]; p.t+=.025; if(p.t>=1){ pulses.splice(k,1); continue; }
     const x=p.a.x+(p.b.x-p.a.x)*p.t, y=p.a.y+(p.b.y-p.a.y)*p.t;
     cx.fillStyle='#b6ff3b'; cx.shadowColor='#b6ff3b'; cx.shadowBlur=12; cx.beginPath(); cx.arc(x,y,2,0,7); cx.fill(); cx.shadowBlur=0; }
-  if(!RM) requestAnimationFrame(frame);
+  if(!RM && !document.hidden) requestAnimationFrame(frame);
 }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden && !RM) frame(); });
 addEventListener('resize',()=>{ size(); if(RM) frame(); });
 
-size(); frame(); setLang(lang); tick();
+size(); frame(); setLang(lang);
 })();
