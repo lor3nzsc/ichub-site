@@ -9,7 +9,7 @@ title: AI, dati e agenti intelligenti
       <p class="lead rv d2" data-i="lead">Progetto e porto in produzione agenti AI, piattaforme dati e automazioni che trasformano informazioni sparse in decisioni rapide. Niente demo fini a se stesse: sistemi che funzionano il lunedì mattina.</p>
       <div class="cta rv d3">
         <a class="btn btn-p" href="/blog/"><span data-i="ctablog">Leggi il blog</span><span class="arr">→</span></a>
-        <a class="btn btn-g" href="#cosa"><span data-i="cta2">Esplora</span><span class="arr">↓</span></a>
+        <a class="btn btn-g" href="#blog"><span data-i="cta2">Esplora</span><span class="arr">↓</span></a>
       </div>
     </div>
     <figure class="panel rv d2">
@@ -22,6 +22,27 @@ title: AI, dati e agenti intelligenti
       </ol>
     </figure>
   </div>
+
+  <section id="blog">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="rv d1" data-i="h2d">Appunti dal futuro prossimo.</h2>
+          <p class="sub rv d2" data-i="s2d">Articoli su AI, dati, cloud e tecnologie emergenti: idee, prove sul campo e lezioni imparate.</p>
+        </div>
+        <a class="btn btn-g rv" href="/blog/"><span data-i="allposts">Tutti gli articoli</span><span class="arr">→</span></a>
+      </div>
+      {% if site.posts.size > 0 %}
+      <div class="posts">
+        {% for post in site.posts limit: site.home_posts %}{% include post-card.html post=post %}{% endfor %}
+      </div>
+      {% else %}
+      <div class="empty rv"><span class="k-u">›</span> <span data-i="noposts">I primi articoli sono in arrivo.</span></div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% include instagram.html %}
 
   <section id="cosa">
     <div class="wrap">
@@ -55,27 +76,6 @@ title: AI, dati e agenti intelligenti
       </div>
     </div>
   </section>
-
-  <section id="blog">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 class="rv d1" data-i="h2d">Appunti dal futuro prossimo.</h2>
-          <p class="sub rv d2" data-i="s2d">Articoli su AI, dati, cloud e tecnologie emergenti: idee, prove sul campo e lezioni imparate.</p>
-        </div>
-        <a class="btn btn-g rv" href="/blog/"><span data-i="allposts">Tutti gli articoli</span><span class="arr">→</span></a>
-      </div>
-      {% if site.posts.size > 0 %}
-      <div class="posts">
-        {% for post in site.posts limit: site.home_posts %}{% include post-card.html post=post %}{% endfor %}
-      </div>
-      {% else %}
-      <div class="empty rv"><span class="k-u">›</span> <span data-i="noposts">I primi articoli sono in arrivo.</span></div>
-      {% endif %}
-    </div>
-  </section>
-
-  {% include instagram.html %}
 
   <section id="visione" class="mani">
     <div class="wrap">
