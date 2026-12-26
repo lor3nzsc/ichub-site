@@ -349,3 +349,24 @@ section[id]{border-top:1px solid var(--line)}
 @media (max-width:600px){section{padding:64px 0}.hero{padding:112px 0 64px}.panel li{grid-template-columns:1fr;gap:.2rem}.card{padding:1.5rem}.contact{padding:2rem 1.4rem}.flow{row-gap:2rem}}
 .hero h1 .gt{display:block;text-wrap:balance}
 .page-h{font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.1}
+/* articolo in evidenza */
+#blog .posts .post:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr}
+#blog .post:first-child .cover{aspect-ratio:auto;min-height:100%;border-bottom:0;border-right:1px solid var(--line)}
+#blog .post:first-child .cover img{aspect-ratio:16/9;height:auto;min-height:100%}
+#blog .post:first-child .pbody{justify-content:center;padding:2.5rem;gap:1rem}
+#blog .post:first-child .pbody p{flex:0;font-size:1.05rem}
+#blog .post:first-child .pt{font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.15}
+@media (max-width:760px){
+  #blog .posts .post:first-child{grid-template-columns:1fr}
+  #blog .post:first-child .cover{border-right:0;border-bottom:1px solid var(--line)}
+  #blog .post:first-child .pbody{padding:1.5rem}
+}
+/* schema in apertura: il passaggio attivo si illumina in sequenza */
+@media (prefers-reduced-motion:no-preference){
+  .panel li{position:relative;isolation:isolate}
+  .panel li::after{content:"";position:absolute;inset:0;z-index:-1;background:#7db0ff;opacity:0;animation:step 8s ease-in-out infinite}
+  .panel li:nth-child(2)::after{animation-delay:2s}
+  .panel li:nth-child(3)::after{animation-delay:4s}
+  .panel li:nth-child(4)::after{animation-delay:6s}
+  @keyframes step{0%,28%,100%{opacity:0}6%,20%{opacity:.14}}
+}
