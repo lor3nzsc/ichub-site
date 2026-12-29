@@ -28,7 +28,7 @@ const EN = {
   t3:"// 05 — Vision",mani:"AI does not replace people. It removes the noise, so they can focus on what matters.",
   t4:"// 06 — Contact",h2c:"Got a process that deserves an agent?",s2c:"Tell me the problem: in one conversation we'll see whether AI is the right answer.",
   cta3:"Write to me",legal:"Legal notice",priv:"Privacy",nonprofit:"personal, non-commercial website",
-  back:"← All articles",discuss:"Let's talk about it",prev:"Previous",next:"Next",sign:"Lorenzo · ichub",nf:"page not found",serie:"Series",soon:"Coming soon",part:"Part"
+  back:"← All articles",discuss:"Let's talk about it",prev:"Previous",next:"Next",sign:"Lorenzo · ichub",nf:"page not found"
 };
 const IT = {}; $$('[data-i]').forEach(e=>{ if(!(e.dataset.i in IT)) IT[e.dataset.i]=e.textContent; });
 const T = {it:IT, en:EN};
