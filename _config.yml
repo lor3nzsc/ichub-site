@@ -12,6 +12,8 @@ description: >-
 url: https://www.ichub.it
 lang: it_IT
 email: info@ichub.it
+author:
+  name: Lorenzo · ichub
 
 # ---- Instagram ---------------------------------------------
 # Scrivi qui il nome utente, senza @ (esempio: mio_profilo).

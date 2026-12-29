@@ -1,0 +1,1 @@
+{%- assign sl = site.posts | where: "serie", page.serie | where: "parte", include.parte | first -%}{%- if sl -%}<a href="{{ sl.url }}">{{ include.testo }}</a>{%- else -%}<em>{{ include.testo }}</em>{%- endif -%}

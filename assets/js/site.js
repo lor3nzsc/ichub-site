@@ -28,7 +28,7 @@ const EN = {
   t3:"// 05 — Vision",mani:"AI does not replace people. It removes the noise, so they can focus on what matters.",
   t4:"// 06 — Contact",h2c:"Got a process that deserves an agent?",s2c:"Tell me the problem: in one conversation we'll see whether AI is the right answer.",
   cta3:"Write to me",legal:"Legal notice",priv:"Privacy",nonprofit:"personal, non-commercial website",
-  back:"← All articles",discuss:"Let's talk about it",prev:"Previous",next:"Next",sign:"Lorenzo · ichub",nf:"page not found"
+  back:"← All articles",discuss:"Let's talk about it",prev:"Previous",next:"Next",sign:"Lorenzo · ichub",nf:"page not found",serie:"Series",soon:"Coming soon",part:"Part"
 };
 const IT = {}; $$('[data-i]').forEach(e=>{ if(!(e.dataset.i in IT)) IT[e.dataset.i]=e.textContent; });
 const T = {it:IT, en:EN};
@@ -54,7 +54,7 @@ addEventListener('keydown',e=>{ if(e.key==='Escape' && menu.classList.contains('
 
 /* ---------- filtro articoli per tema ---------- */
 function filter(f){
-  $$('.chip').forEach(c=>c.classList.toggle('on', c.dataset.f===f));
+  $$('.chip').forEach(c=>{ const on=c.dataset.f===f; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on); });
   $$('.posts .post').forEach(p=>{ const t=(p.dataset.tags||'').split(','); p.style.display=(!f||t.includes(f))?'':'none'; });
 }
 $$('.chip').forEach(c=>c.onclick=()=>{ filter(c.dataset.f); history.replaceState(null,'',c.dataset.f?'#'+c.dataset.f:location.pathname); });

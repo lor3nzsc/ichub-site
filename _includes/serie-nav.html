@@ -1,0 +1,9 @@
+{%- assign sp = site.posts | where: "serie", page.serie -%}
+<aside class="serie" aria-labelledby="serie-t">
+  <p id="serie-t"><span data-i="serie">Serie</span> · {{ page.serie }}</p>
+  <ol>
+    {% for n in (1..page.parti) %}{% assign s = sp | where: "parte", n | first %}
+    <li>{% if n == page.parte %}<strong aria-current="page">{{ page.title }}</strong>{% elsif s %}<a href="{{ s.url }}">{{ s.title }}</a>{% else %}<span data-i="soon">In arrivo</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</aside>

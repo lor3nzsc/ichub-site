@@ -8,7 +8,7 @@
     <img src="/assets/cover.svg" alt="" width="800" height="450" loading="lazy">{%- endif -%}
   </div>
   <div class="pbody">
-    <div class="meta"><span>{{ p.date | date: '%d/%m/%Y' }}</span><span>·</span><span>{{ mins }} min</span>{% if p.lang == 'en' %}<span class="pill">EN</span>{% endif %}</div>
+    <div class="meta"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%d/%m/%Y' }}</time><span>·</span><span>{{ mins }} min</span>{% if p.serie %}<span class="pill"><span data-i="part">Parte</span> {{ p.parte }}/{{ p.parti }}</span>{% endif %}{% if p.lang == 'en' %}<span class="pill">EN</span>{% endif %}</div>
     <{{ include.h | default: "h3" }} class="pt">{{ p.title }}</{{ include.h | default: "h3" }}>
     <p>{{ p.description | default: p.excerpt | strip_html | truncate: 150 }}</p>
     <div class="ptags">{% for t in p.tags limit: 3 %}<span>#{{ t }}</span>{% endfor %}</div>

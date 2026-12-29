@@ -21,6 +21,12 @@ Per toglierlo dal sito senza cancellarlo aggiungi la riga `published: false` tra
 
 **Formattazione:** `## Titoletto`, `**grassetto**`, `*corsivo*`, `[testo](https://link)`, righe che iniziano con `- ` per gli elenchi, `> ` per le citazioni.
 
+### Una serie di articoli
+
+Le righe `serie`, `parte` e `parti` tra le righe `---` creano il riquadro della serie. I link fra le parti si attivano da soli quando l'altra parte è online; nel testo si scrivono con l'include `serie-link.html`.
+
+Questo repository è pubblico: carica un articolo in **`_posts`** solo il giorno in cui deve uscire, con la data di quel giorno nel nome. Un articolo con data futura resta nascosto sul sito, ma chiunque può leggerlo qui.
+
 ### La vetrina Instagram
 
 1. In **`_config.yml`** scrivi il nome utente in `instagram_username: "nome_utente"`, senza @.
