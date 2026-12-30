@@ -10,7 +10,7 @@
   <div class="pbody">
     <div class="meta"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%d/%m/%Y' }}</time><span>·</span><span>{{ mins }} min</span>{% if p.lang == 'en' %}<span class="pill">EN</span>{% endif %}</div>
     <{{ include.h | default: "h3" }} class="pt">{{ p.title }}</{{ include.h | default: "h3" }}>
-    <p>{{ p.description | default: p.excerpt | strip_html | truncate: 150 }}</p>
+    {% unless include.brief %}<p>{{ p.description | default: p.excerpt | strip_html | truncate: 150 }}</p>{% endunless %}
     <div class="ptags">{% for t in p.tags limit: 3 %}<span>#{{ t }}</span>{% endfor %}</div>
   </div>
 </a>
