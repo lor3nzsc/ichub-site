@@ -73,5 +73,6 @@ Write the article wherever you like and ask Claude to publish it.
 | `_data/instagram.yml` | vetrina Instagram |
 | `_config.yml` | impostazioni (Instagram, articoli in home) |
 | `assets/blog/`, `assets/instagram/` | immagini |
+| `assets/home/` | immagini della home e copertina predefinita degli articoli (`blog.jpg`) |
 | `index.html`, `blog/`, `note-legali.html`, `privacy.html` | pagine |
 | `_layouts/`, `_includes/`, `assets/css/`, `assets/js/` | grafica e funzionamento: non serve toccarli |

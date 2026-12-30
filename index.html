@@ -1,95 +1,128 @@
 ---
 layout: default
 body_class: home
-title: AI, dati e agenti intelligenti
+title: Digital Transformation e System Integration
 ---
-  <div class="wrap hero">
-    <div>
-      <h1 class="rv d1"><span data-i="h1a">L'intelligenza</span><br><span class="gt" data-i="h1b">che lavora con te.</span></h1>
-      <p class="lead rv d2" data-i="lead">Progetto e porto in produzione agenti AI, piattaforme dati e automazioni che trasformano informazioni sparse in decisioni rapide. Niente demo fini a se stesse: sistemi che funzionano il lunedì mattina.</p>
-      <div class="cta rv d3">
-        <a class="btn btn-p" href="/blog/"><span data-i="ctablog">Leggi il blog</span><span class="arr">→</span></a>
-        <a class="btn btn-g" href="#blog"><span data-i="cta2">Esplora</span><span class="arr">↓</span></a>
+  <div class="hero">
+    <picture>
+      <source media="(max-width:760px)" srcset="/assets/home/apertura-m.jpg">
+      <img class="hero-img" src="/assets/home/apertura.jpg" width="1920" height="1080" alt="" fetchpriority="high">
+    </picture>
+    <div class="wrap hero-t">
+      <h1 data-i="h1">Il punto d’incontro di chi progetta l’innovazione.</h1>
+      <p class="lead" data-i="lead">Innovation Consulting HUB riunisce esperienze, idee e sperimentazioni su Digital Transformation e System Integration e le condivide con i professionisti della consulenza informatica.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#blog"><span data-i="ctablog">Leggi gli articoli</span></a>
+        <a class="btn btn-g" href="#collabora"><span data-i="cta2">Partecipa</span></a>
       </div>
     </div>
-    <figure class="panel rv d2">
-      <figcaption data-i="pnl">Dal dato alla decisione</figcaption>
-      <ol>
-        <li><b data-i="p1h">Dati</b><span data-i="p1p">Sistemi cloud e on-premise</span></li>
-        <li><b data-i="p2h">Piattaforma</b><span data-i="p2p">Modelli semantici e dashboard</span></li>
-        <li><b data-i="p3h">Agenti AI</b><span data-i="p3p">Leggono, ragionano e agiscono sui processi</span></li>
-        <li><b data-i="p4h">Controllo umano</b><span data-i="p4p">Approvazione nei passaggi che contano</span></li>
-      </ol>
-    </figure>
   </div>
+
+  <section id="missione" class="mission">
+    <div class="wrap">
+      <h2 data-i="h2m">La missione</h2>
+      <p class="state" data-i="m1">ICHUB nasce per offrire ai professionisti della consulenza informatica un luogo in cui ritrovarsi, confrontarsi e collaborare.</p>
+      <p class="state-n" data-i="m2">Ogni progetto genera conoscenza che raramente esce dal singolo incarico. Qui viene raccolta, discussa e resa utile ad altri, nel rispetto della riservatezza di clienti e organizzazioni.</p>
+      <dl>
+        <div><dt data-i="v1h">Unire</dt><dd data-i="v1p">Competenze funzionali, tecnologiche e di governo dei progetti, che insieme producono risultati migliori.</dd></div>
+        <div><dt data-i="v2h">Coinvolgere</dt><dd data-i="v2p">Professionisti con percorsi diversi, accomunati dalla pratica quotidiana della consulenza.</dd></div>
+        <div><dt data-i="v3h">Promuovere</dt><dd data-i="v3p">Riflessioni, sperimentazioni e collaborazioni su temi di interesse comune.</dd></div>
+      </dl>
+    </div>
+  </section>
 
   <section id="blog">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <h2 class="rv d1" data-i="h2d">Appunti dal futuro prossimo.</h2>
-          <p class="sub rv d2" data-i="s2d">Articoli su AI, dati, cloud e tecnologie emergenti: idee, prove sul campo e lezioni imparate.</p>
+          <h2 data-i="h2d">Appunti dal futuro prossimo.</h2>
+          <p class="sub" data-i="s2h">Analisi, esperienze di progetto e riflessioni su dati, tecnologia e organizzazione.</p>
         </div>
-        <a class="btn btn-g rv" href="/blog/"><span data-i="allposts">Tutti gli articoli</span><span class="arr">→</span></a>
+        <a class="btn btn-g" href="/blog/"><span data-i="allposts">Tutti gli articoli</span></a>
       </div>
       {% if site.posts.size > 0 %}
       <div class="posts">
-        {% for post in site.posts limit: site.home_posts %}{% include post-card.html post=post %}{% endfor %}
+        {% for post in site.posts limit: site.home_posts %}{% include post-card.html post=post brief=true %}{% endfor %}
       </div>
       {% else %}
-      <div class="empty rv"><span class="k-u">›</span> <span data-i="noposts">I primi articoli sono in arrivo.</span></div>
+      <div class="empty"><span data-i="noposts">I primi articoli sono in arrivo.</span></div>
       {% endif %}
     </div>
   </section>
 
-  <section id="cosa">
+  <section id="contenuti">
     <div class="wrap">
-      <h2 class="rv d1" data-i="h2a">Dall'idea all'agente in produzione.</h2>
-      <p class="sub rv d2" data-i="s2a">Quattro aree, un unico obiettivo: mettere l'intelligenza artificiale dove produce valore misurabile.</p>
-      <div class="cards">
-        <article class="card rv"><span class="n">01</span>
-          <div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 15.5h6M2 12h3M19 12h3"/></svg></div>
-          <h3 data-i="c1h">Agenti AI</h3><p data-i="c1p">Sistemi multi-agente che leggono, ragionano e agiscono sui tuoi processi, con controlli umani dove servono.</p></article>
-        <article class="card rv d1"><span class="n">02</span>
-          <div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6M5 11.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></div>
-          <h3 data-i="c2h">Data &amp; Analytics</h3><p data-i="c2p">Piattaforme dati cloud e on-premise, modelli semantici e dashboard: la base solida su cui l'AI può ragionare.</p></article>
-        <article class="card rv d2"><span class="n">03</span>
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 17h6M14 17h6M10 7h10"/><circle cx="14" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></div>
-          <h3 data-i="c3h">Automazione</h3><p data-i="c3p">Flussi che si integrano con i sistemi esistenti e tolgono il lavoro ripetitivo dalle scrivanie delle persone.</p></article>
-        <article class="card rv d3"><span class="n">04</span>
-          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div>
-          <h3 data-i="c4h">Strategia AI</h3><p data-i="c4p">Dove conviene usare l'AI, dove no, con quali rischi e quali regole: una roadmap concreta, non un elenco di buzzword.</p></article>
+      <div class="offset">
+       <div>
+        <div class="intro">
+          <h2 data-i="h2a">Che cosa raccoglie ICHUB.</h2>
+          <p class="sub" data-i="s2a">Quattro forme di contributo, un solo criterio: essere utili a chi progetta e realizza sistemi.</p>
+        </div>
+        <article>
+          <img src="/assets/home/esperienze-720.jpg" srcset="/assets/home/esperienze-720.jpg 720w, /assets/home/esperienze.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="1000" alt="" loading="lazy">
+          <h3 data-i="c1h">Esperienze</h3>
+          <p data-i="c1p">Casi di progetto analizzati con metodo: contesto, decisioni, criticità e risultati.</p>
+        </article>
+        <article>
+          <img src="/assets/home/idee-720.jpg" srcset="/assets/home/idee-720.jpg 720w, /assets/home/idee.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="1000" alt="" loading="lazy">
+          <h3 data-i="c2h">Idee</h3>
+          <p data-i="c2p">Analisi e punti di vista su architetture dati, tecnologie e modelli organizzativi.</p>
+        </article>
+       </div>
+       <div>
+        <article>
+          <img src="/assets/home/sperimentazioni-720.jpg" srcset="/assets/home/sperimentazioni-720.jpg 720w, /assets/home/sperimentazioni.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="1000" alt="" loading="lazy">
+          <h3 data-i="c3h">Sperimentazioni</h3>
+          <p data-i="c3p">Verifiche di fattibilità condotte su dati dimostrativi: ipotesi di partenza, metodo, esito e limiti.</p>
+        </article>
+        <article>
+          <img src="/assets/home/collaborazioni-720.jpg" srcset="/assets/home/collaborazioni-720.jpg 720w, /assets/home/collaborazioni.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="1000" alt="" loading="lazy">
+          <h3 data-i="c4h">Collaborazioni</h3>
+          <p data-i="c4p">Iniziative sviluppate insieme da professionisti con competenze complementari.</p>
+        </article>
+       </div>
       </div>
     </div>
   </section>
 
-  <section id="metodo">
+  <section id="ambiti" class="fields">
+    <div class="wrap"><h2 data-i="h2b">Due ambiti, una sola trasformazione.</h2></div>
+    <div class="split">
+      <article>
+        <img src="/assets/home/trasformazione-720.jpg" srcset="/assets/home/trasformazione-720.jpg 720w, /assets/home/trasformazione.jpg 1200w" sizes="(max-width:760px) 100vw, 50vw" width="1200" height="1000" alt="" loading="lazy">
+        <div>
+          <h3 data-i="t1h">Digital Transformation</h3>
+          <p data-i="t1p">L’evoluzione di processi, competenze e modelli operativi, guidata dai dati e sostenuta da cloud e intelligenza artificiale.</p>
+        </div>
+      </article>
+      <article>
+        <img src="/assets/home/integrazione-720.jpg" srcset="/assets/home/integrazione-720.jpg 720w, /assets/home/integrazione.jpg 1200w" sizes="(max-width:760px) 100vw, 50vw" width="1200" height="1000" alt="" loading="lazy">
+        <div>
+          <h3 data-i="t2h">System Integration</h3>
+          <p data-i="t2p">Sistemi gestionali, applicazioni e piattaforme dati collegati in architetture coerenti, sicure e governabili nel tempo.</p>
+        </div>
+      </article>
+    </div>
     <div class="wrap">
-      <h2 class="rv d1" data-i="h2b">Prototipo veloce. Produzione seria.</h2>
-      <div class="flow">
-        <div class="step rv"><div class="node">01</div><h3 data-i="f1h">Ascolto</h3><p data-i="f1p">Processi, dati e vincoli reali, prima di qualsiasi modello.</p></div>
-        <div class="step rv d1"><div class="node">02</div><h3 data-i="f2h">Prototipo</h3><p data-i="f2p">Un agente funzionante sui tuoi dati, da provare subito.</p></div>
-        <div class="step rv d2"><div class="node">03</div><h3 data-i="f3h">Produzione</h3><p data-i="f3p">Sicurezza, governance, monitoraggio e costi sotto controllo.</p></div>
-        <div class="step rv d3"><div class="node">04</div><h3 data-i="f4h">Evoluzione</h3><p data-i="f4p">L'agente impara dal feedback e cresce con l'organizzazione.</p></div>
-      </div>
+      <p class="state" data-i="t3p">L’attenzione è rivolta a soluzioni destinate all’operatività aziendale: piattaforme dati, modelli di analisi e agenti AI che trasformano informazioni frammentate in un supporto affidabile alle decisioni, sotto la responsabilità delle persone.</p>
+      <dl class="eco">
+        <div><dt>SAP</dt><dd data-i="e1p">I dati dei processi aziendali, con il significato che hanno per chi li usa.</dd></div>
+        <div><dt>Microsoft</dt><dd data-i="e2p">Strumenti per integrare, analizzare e condividere le informazioni.</dd></div>
+        <div><dt>Google</dt><dd data-i="e3p">Servizi per elaborare grandi volumi di dati e applicare l’intelligenza artificiale.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="collabora" class="join">
+    <img src="/assets/home/partecipa.jpg" srcset="/assets/home/partecipa-800.jpg 800w, /assets/home/partecipa.jpg 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy">
+    <div class="wrap">
+      <h2 data-i="h2c">Porta la tua esperienza in ICHUB.</h2>
+      <p class="sub" data-i="s2c">La partecipazione è aperta ai professionisti della consulenza informatica. Puoi proporre un tema, raccontare un’esperienza o discutere una sperimentazione: è sufficiente una breve presentazione via email.</p>
+      <div class="cta"><a class="btn btn-p" href="mailto:{{ site.email }}?subject=ICHUB"><span data-i="cta3">Proponi un contributo</span></a>
+      <a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a></div>
     </div>
   </section>
 
   {% include instagram.html %}
 
-  <section id="visione" class="mani">
-    <div class="wrap">
-      <p id="mani" data-i="mani">L'AI non sostituisce le persone. Toglie il rumore, perché possano dedicarsi a ciò che conta.</p>
-    </div>
-  </section>
-
-  <section id="contatti">
-    <div class="wrap">
-      <div class="contact rv">
-        <h2 data-i="h2c">Hai un processo che merita un agente?</h2>
-        <p class="sub" data-i="s2c">Raccontami il problema: in una conversazione capiamo se l'AI è la risposta giusta.</p>
-        <a class="btn btn-p" href="mailto:{{ site.email }}"><span data-i="cta3">Scrivimi</span><span class="arr">→</span></a><br>
-        <a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
-      </div>
-    </div>
-  </section>
+  <div class="wrap"><p class="ai-note" data-i="ainote">Le immagini di questa pagina sono concettuali e generate con l’AI. I marchi citati appartengono ai rispettivi titolari; ICHUB è un’iniziativa indipendente, non affiliata a essi.</p></div>
