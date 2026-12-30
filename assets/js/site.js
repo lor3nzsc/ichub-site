@@ -54,7 +54,7 @@ addEventListener('keydown',e=>{ if(e.key==='Escape' && menu.classList.contains('
 
 /* ---------- filtro articoli per tema ---------- */
 function filter(f){
-  $$('.chip').forEach(c=>c.classList.toggle('on', c.dataset.f===f));
+  $$('.chip').forEach(c=>{ const on=c.dataset.f===f; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on); });
   $$('.posts .post').forEach(p=>{ const t=(p.dataset.tags||'').split(','); p.style.display=(!f||t.includes(f))?'':'none'; });
 }
 $$('.chip').forEach(c=>c.onclick=()=>{ filter(c.dataset.f); history.replaceState(null,'',c.dataset.f?'#'+c.dataset.f:location.pathname); });

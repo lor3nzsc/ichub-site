@@ -21,6 +21,10 @@ Per toglierlo dal sito senza cancellarlo aggiungi la riga `published: false` tra
 
 **Formattazione:** `## Titoletto`, `**grassetto**`, `*corsivo*`, `[testo](https://link)`, righe che iniziano con `- ` per gli elenchi, `> ` per le citazioni.
 
+### Prima dell'uscita
+
+Questo repository è pubblico: carica un articolo in **`_posts`** solo il giorno in cui deve uscire, con la data di quel giorno nel nome. Un articolo con data futura resta nascosto sul sito, ma chiunque può leggerlo qui.
+
 ### La vetrina Instagram
 
 1. In **`_config.yml`** scrivi il nome utente in `instagram_username: "nome_utente"`, senza @.
