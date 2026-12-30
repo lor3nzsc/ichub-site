@@ -299,9 +299,9 @@ section[id]{border-top:1px solid var(--line)}
 .mission .state{grid-column:4/-1}
 .state-n{grid-column:4/11;margin-top:1.8rem;font-size:1.12rem;line-height:1.65;color:#b7c3d6}
 .mission dl{grid-column:4/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;margin-top:4.5rem}
-.mission dl div{border-top:1px solid rgba(125,176,255,.55);padding-top:1.2rem}
-.mission dt{font-size:1.3rem;font-weight:500;letter-spacing:-.015em;margin-bottom:.5rem}
-.mission dd{color:#b7c3d6}
+.mission dl div,.eco div{border-top:1px solid rgba(125,176,255,.55);padding-top:1.2rem}
+.mission dt,.eco dt{font-size:1.3rem;font-weight:500;letter-spacing:-.015em;margin-bottom:.5rem}
+.mission dd,.eco dd{color:#b7c3d6}
 .offset{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(1.75rem,3.4vw,2.75rem)}
 .offset .intro{padding-bottom:5rem}
 .offset article+article{margin-top:4.5rem}
@@ -318,13 +318,14 @@ section[id]{border-top:1px solid var(--line)}
 .split article:first-child>div{padding-left:max(4vw,calc((100vw - 1180px)/2))}
 .split p{color:#dbe3ef;max-width:29em;margin-top:.5rem;font-size:1.05rem}
 .fields .state{max-width:27em;font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.4}
+.eco{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;margin-top:clamp(2.6rem,5vw,4.5rem)}
 .join{position:relative;display:flex;align-items:center;min-height:min(92vh,860px);overflow:hidden;isolation:isolate}
 .join::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,18,32,.94) 0,rgba(11,18,32,.8) 36%,rgba(11,18,32,0) 66%),linear-gradient(0deg,var(--bg) 0,rgba(11,18,32,0) 18%,rgba(11,18,32,0) 82%,var(--bg) 100%)}
 .join h2{max-width:13ch}
 .join .sub{max-width:29rem;color:#d5ddea}
 .join .cta{margin-top:2.3rem}
 .join .mail{margin:0}
-.ai-note{padding:0 0 2.5rem;color:var(--mute);font-size:.88rem}
+.ai-note{max-width:62em;padding:0 0 2.5rem;color:var(--mute);font-size:.88rem}
 .home .post .pt{font-weight:500}
 @media (max-width:1024px){
   .hero-img{object-position:80% 50%}
@@ -347,6 +348,7 @@ section[id]{border-top:1px solid var(--line)}
   .hero-img{aspect-ratio:4/5;max-height:60svh;object-position:50% 40%}
   .mission dl{grid-template-columns:1fr}
   .offset{display:block}.offset .intro{padding-bottom:2.4rem}.offset article+article,.offset>div+div{margin-top:2.8rem}
+  .eco{grid-template-columns:1fr}
   .fields .split{grid-template-columns:1fr}
   .split article{min-height:112vw}
   .split article:first-child>div,.split article>div{padding:0 4vw 1.8rem}
