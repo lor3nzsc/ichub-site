@@ -10,25 +10,24 @@ title: Digital Transformation e System Integration
     </picture>
     <div class="wrap hero-t">
       <h1 data-i="h1">Il punto d’incontro di chi progetta l’innovazione.</h1>
-      <p class="lead" data-i="lead">ICHUB, Innovation Consulting HUB, raccoglie esperienze, idee e prototipi su Digital Transformation e System Integration e favorisce il confronto tra i professionisti della consulenza informatica.</p>
+      <p class="lead" data-i="lead">Innovation Consulting HUB riunisce esperienze, idee e prototipi su Digital Transformation e System Integration e li condivide con i professionisti della consulenza informatica.</p>
       <div class="cta">
         <a class="btn btn-p" href="#blog"><span data-i="ctablog">Leggi gli articoli</span></a>
-        <a class="btn btn-g" href="#missione"><span data-i="cta2">Scopri la missione</span></a>
+        <a class="btn btn-g" href="#collabora"><span data-i="cta2">Partecipa</span></a>
       </div>
     </div>
   </div>
 
   <section id="missione" class="mission">
     <div class="wrap">
-      <h2 data-i="h2m">La missione: mettere in comune l’esperienza.</h2>
-      <div>
-        <p class="big" data-i="m1">ICHUB nasce come punto di ritrovo e di possibile collaborazione tra i professionisti del settore. Mette in comune ciò che si impara nei progetti, perché l’esperienza di ciascuno diventi un riferimento utile per gli altri.</p>
-        <dl>
-          <div><dt data-i="v1h">Unire</dt><dd data-i="v1p">Competenze funzionali, tecnologiche e di progetto che di rado si incontrano fuori dalle singole organizzazioni.</dd></div>
-          <div><dt data-i="v2h">Coinvolgere</dt><dd data-i="v2p">Chi lavora ogni giorno nella consulenza informatica e vuole condividere un punto di vista fondato sulla pratica.</dd></div>
-          <div><dt data-i="v3h">Promuovere</dt><dd data-i="v3p">Riflessioni, sperimentazioni e collaborazioni su temi di interesse comune.</dd></div>
-        </dl>
-      </div>
+      <h2 data-i="h2m">La missione</h2>
+      <p class="state" data-i="m1">ICHUB nasce per offrire ai professionisti della consulenza informatica un luogo in cui ritrovarsi, confrontarsi e collaborare.</p>
+      <p class="state-n" data-i="m2">Ogni progetto genera conoscenza che raramente esce dal singolo incarico. Qui viene raccolta, discussa e resa utile ad altri, nel rispetto della riservatezza di clienti e organizzazioni.</p>
+      <dl>
+        <div><dt data-i="v1h">Unire</dt><dd data-i="v1p">Competenze funzionali, tecnologiche e di governo dei progetti, che insieme producono risultati migliori.</dd></div>
+        <div><dt data-i="v2h">Coinvolgere</dt><dd data-i="v2p">Professionisti con percorsi diversi, accomunati dalla pratica quotidiana della consulenza.</dd></div>
+        <div><dt data-i="v3h">Promuovere</dt><dd data-i="v3p">Riflessioni, sperimentazioni e collaborazioni su temi di interesse comune.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -37,7 +36,7 @@ title: Digital Transformation e System Integration
       <div class="sec-head">
         <div>
           <h2 data-i="h2d">Appunti dal futuro prossimo.</h2>
-          <p class="sub" data-i="s2h">Gli articoli di ICHUB: analisi, esperienze di progetto e riflessioni su tecnologia, dati e organizzazione.</p>
+          <p class="sub" data-i="s2h">Analisi, esperienze di progetto e riflessioni su tecnologia, dati e organizzazione.</p>
         </div>
         <a class="btn btn-g" href="/blog/"><span data-i="allposts">Tutti gli articoli</span></a>
       </div>
@@ -46,58 +45,74 @@ title: Digital Transformation e System Integration
         {% for post in site.posts limit: site.home_posts %}{% include post-card.html post=post brief=true %}{% endfor %}
       </div>
       {% else %}
-      <div class="empty"><span class="k-u">›</span> <span data-i="noposts">I primi articoli sono in arrivo.</span></div>
+      <div class="empty"><span data-i="noposts">I primi articoli sono in arrivo.</span></div>
       {% endif %}
     </div>
   </section>
 
   <section id="contenuti">
     <div class="wrap">
-      <h2 data-i="h2a">Che cosa raccoglie ICHUB.</h2>
-      <p class="sub" data-i="s2a">Quattro tipi di contributo, un’unica attenzione: documentare ciò che è utile a chi progetta e realizza sistemi.</p>
-      <div class="areas">
-        <article class="area area-w">
-          <img src="/assets/home/strategia-800.jpg" srcset="/assets/home/strategia-800.jpg 800w, /assets/home/strategia.jpg 1600w" sizes="(max-width:760px) 92vw, 680px" width="1600" height="900" alt="" loading="lazy">
-          <h3 data-i="c1h">Esperienze</h3><p data-i="c1p">Il racconto ragionato dei progetti: contesto, scelte, difficoltà e risultati, dal punto di vista di chi li ha guidati.</p>
+      <div class="offset">
+       <div>
+        <div class="intro">
+          <h2 data-i="h2a">Che cosa raccoglie ICHUB.</h2>
+          <p class="sub" data-i="s2a">Quattro forme di contributo, un solo criterio: essere utili a chi progetta e realizza sistemi.</p>
+        </div>
+        <article>
+          <img src="/assets/home/esperienze-720.jpg" srcset="/assets/home/esperienze-720.jpg 720w, /assets/home/esperienze.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="1000" alt="" loading="lazy">
+          <h3 data-i="c1h">Esperienze</h3>
+          <p data-i="c1p">Casi di progetto analizzati con metodo: contesto, decisioni, criticità e risultati.</p>
         </article>
-        <article class="area">
-          <img src="/assets/home/dati-800.jpg" srcset="/assets/home/dati-800.jpg 800w, /assets/home/dati.jpg 1600w" sizes="(max-width:760px) 92vw, 480px" width="1600" height="900" alt="" loading="lazy">
-          <h3 data-i="c2h">Idee e riflessioni</h3><p data-i="c2p">Analisi su tecnologie, architetture e modelli organizzativi, per andare oltre la notizia del momento.</p>
+        <article>
+          <img src="/assets/home/idee-720.jpg" srcset="/assets/home/idee-720.jpg 720w, /assets/home/idee.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="1000" alt="" loading="lazy">
+          <h3 data-i="c2h">Idee</h3>
+          <p data-i="c2p">Analisi e punti di vista su tecnologie, architetture e modelli organizzativi.</p>
         </article>
-        <article class="area">
-          <img src="/assets/home/automazione-800.jpg" srcset="/assets/home/automazione-800.jpg 800w, /assets/home/automazione.jpg 1600w" sizes="(max-width:760px) 92vw, 480px" width="1600" height="900" alt="" loading="lazy">
-          <h3 data-i="c3h">Prototipi</h3><p data-i="c3p">Soluzioni sperimentali descritte nel loro funzionamento, con i limiti emersi e le condizioni per utilizzarle.</p>
+       </div>
+       <div>
+        <article>
+          <img src="/assets/home/prototipi-720.jpg" srcset="/assets/home/prototipi-720.jpg 720w, /assets/home/prototipi.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="1000" alt="" loading="lazy">
+          <h3 data-i="c3h">Prototipi</h3>
+          <p data-i="c3p">Soluzioni sperimentali, presentate con il loro funzionamento, i limiti emersi e i possibili impieghi.</p>
         </article>
-        <article class="area area-w">
-          <img src="/assets/home/agenti-800.jpg" srcset="/assets/home/agenti-800.jpg 800w, /assets/home/agenti.jpg 1600w" sizes="(max-width:760px) 92vw, 680px" width="1600" height="900" alt="" loading="lazy">
-          <h3 data-i="c4h">Collaborazioni</h3><p data-i="c4p">Iniziative costruite insieme da professionisti con competenze diverse, orientate a un obiettivo comune.</p>
+        <article>
+          <img src="/assets/home/collaborazioni-720.jpg" srcset="/assets/home/collaborazioni-720.jpg 720w, /assets/home/collaborazioni.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="1000" alt="" loading="lazy">
+          <h3 data-i="c4h">Collaborazioni</h3>
+          <p data-i="c4p">Iniziative sviluppate insieme da professionisti con competenze complementari.</p>
         </article>
+       </div>
       </div>
     </div>
   </section>
 
-  <section id="temi" class="themes">
+  <section id="ambiti" class="fields">
+    <div class="wrap"><h2 data-i="h2b">Due ambiti, una sola trasformazione.</h2></div>
+    <div class="split">
+      <article>
+        <img src="/assets/home/trasformazione-720.jpg" srcset="/assets/home/trasformazione-720.jpg 720w, /assets/home/trasformazione.jpg 1200w" sizes="(max-width:760px) 100vw, 50vw" width="1200" height="1000" alt="" loading="lazy">
+        <div>
+          <h3 data-i="t1h">Digital Transformation</h3>
+          <p data-i="t1p">L’evoluzione di processi, competenze e modelli operativi, sostenuta da dati, cloud e intelligenza artificiale.</p>
+        </div>
+      </article>
+      <article>
+        <img src="/assets/home/integrazione-720.jpg" srcset="/assets/home/integrazione-720.jpg 720w, /assets/home/integrazione.jpg 1200w" sizes="(max-width:760px) 100vw, 50vw" width="1200" height="1000" alt="" loading="lazy">
+        <div>
+          <h3 data-i="t2h">System Integration</h3>
+          <p data-i="t2p">Applicazioni, piattaforme e dati collegati in architetture coerenti, sicure e governabili nel tempo.</p>
+        </div>
+      </article>
+    </div>
     <div class="wrap">
-      <h2 data-i="h2b">Due ambiti, una sola trasformazione.</h2>
-      <div class="two">
-        <div><h3 data-i="t1h">Digital Transformation</h3><p data-i="t1p">L’evoluzione di processi, competenze e modelli operativi resa possibile da dati, cloud e intelligenza artificiale.</p></div>
-        <div><h3 data-i="t2h">System Integration</h3><p data-i="t2p">L’integrazione di applicazioni, piattaforme e dati in architetture coerenti, sicure e sostenibili nel tempo.</p></div>
-      </div>
-      <p class="themes-n" data-i="t3p">L’attenzione è rivolta a soluzioni destinate all’operatività aziendale: piattaforme dati, automazioni e agenti AI che trasformano informazioni frammentate in un supporto affidabile alle decisioni, sotto la responsabilità delle persone.</p>
+      <p class="state" data-i="t3p">L’attenzione è rivolta a soluzioni destinate all’operatività aziendale: piattaforme dati, automazioni e agenti AI che trasformano informazioni frammentate in un supporto affidabile alle decisioni, sotto la responsabilità delle persone.</p>
     </div>
   </section>
 
-  <section id="visione" class="vis">
-    <img src="/assets/home/visione.jpg" srcset="/assets/home/visione-800.jpg 800w, /assets/home/visione.jpg 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy">
+  <section id="collabora" class="join">
+    <img src="/assets/home/partecipa.jpg" srcset="/assets/home/partecipa-800.jpg 800w, /assets/home/partecipa.jpg 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy">
     <div class="wrap">
-      <p data-i="mani">L’innovazione matura nel confronto tra chi la progetta.</p>
-    </div>
-  </section>
-
-  <section id="collabora">
-    <div class="wrap">
-      <h2 data-i="h2c">Partecipa a ICHUB.</h2>
-      <p class="sub" data-i="s2c">Se lavori nella consulenza informatica, puoi proporre un tema, condividere un’esperienza o cercare un confronto su un prototipo. Scrivi due righe su di te e sull’idea che vuoi portare.</p>
+      <h2 data-i="h2c">Porta la tua esperienza in ICHUB.</h2>
+      <p class="sub" data-i="s2c">La partecipazione è aperta ai professionisti della consulenza informatica. Puoi proporre un tema, raccontare un’esperienza o chiedere un confronto su un prototipo: è sufficiente una breve presentazione via email.</p>
       <div class="cta"><a class="btn btn-p" href="mailto:{{ site.email }}?subject=ICHUB"><span data-i="cta3">Proponi un contributo</span></a>
       <a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a></div>
     </div>
