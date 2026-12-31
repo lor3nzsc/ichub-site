@@ -1,34 +1,44 @@
+{%- assign l = page.lang | default: "it" | slice: 0, 2 -%}
+{%- assign h = "/" -%}{%- if l == "en" and page.alternate -%}{%- assign h = "/en/" -%}{%- endif -%}
+{%- assign c = site.data.testi.comune[l] -%}
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ l }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1220">
-{% seo %}
-  {% unless page.image %}<meta property="og:image" content="{{ '/assets/og.jpg' | absolute_url }}">{% endunless %}
+<title>{% if page.seo_title %}{{ page.seo_title | escape }}{% else %}{{ page.title | escape }} | {{ site.title }}{% endif %}</title>
+{% seo title=false %}
+{% unless page.image %}<meta property="og:image" content="{{ '/assets/og.jpg' | absolute_url }}">{% endunless %}
+{% if page.image_alt %}<meta property="og:image:alt" content="{{ page.image_alt | escape }}">{% endif %}
+{% if page.alternate %}<link rel="alternate" hreflang="it" href="{{ '/' | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+{% endif %}{% include dati-strutturati.html %}
 {% feed_meta %}
-<link rel="icon" type="image/png" href="{% include img-favicon.txt %}">
-<link rel="apple-touch-icon" href="{% include img-mark.txt %}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%s' }}">
 </head>
 <body class="{{ page.body_class | default: 'inner' }}">
 <a class="skip" href="#top">Vai al contenuto · Skip to content</a>
 <header id="hd">
   <nav class="wrap">
-    <a href="/" class="logo" aria-label="ichub · Innovation Consulting HUB">
-      <img src="{% include img-mark.txt %}" alt="" width="46" height="30">
+    <a href="{{ h }}" class="logo" aria-label="ichub · Innovation Consulting HUB">
+      <img src="/assets/mark.png" alt="" width="46" height="30">
       <span>ichub<small>Innovation Consulting HUB</small></span>
     </a>
     <div class="links" id="menu">
-      <a href="/#missione" data-i="nav1">Missione</a>
-      <a href="/blog/" data-i="navblog">Articoli</a>
-      <a href="/#contenuti" data-i="nav2">Contenuti</a>
-      <a href="/#collabora" data-i="nav4">Partecipa</a>
-      <a href="/#instagram">Instagram</a>
+      <a href="{{ h }}#missione" data-i="nav1">{{ c.nav1 }}</a>
+      <a href="/blog/" data-i="navblog">{{ c.navblog }}</a>
+      <a href="{{ h }}#contenuti" data-i="nav2">{{ c.nav2 }}</a>
+      <a href="{{ h }}#collabora" data-i="nav4">{{ c.nav4 }}</a>
+      <a href="{{ h }}#instagram">Instagram</a>
     </div>
     <div class="nav-r">
       <div class="lang" role="group" aria-label="Lingua / Language">
-        <button data-l="it" class="on">IT</button><button data-l="en">EN</button>
+        {% if page.alternate %}<a href="/" data-l="it" hreflang="it"{% if l == "it" %} class="on" aria-current="true"{% endif %}>IT</a><a href="/en/" data-l="en" hreflang="en"{% if l == "en" %} class="on" aria-current="true"{% endif %}>EN</a>{% else %}<button data-l="it" class="on">IT</button><button data-l="en">EN</button>{% endif %}
       </div>
       <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
@@ -41,17 +51,18 @@
 
 <footer>
   <div class="wrap">
-    <div><div class="brand-foot"><img src="{% include img-mark.txt %}" alt="" width="92" height="60"><span class="wm">Innovation<b>Consulting</b>HUB</span></div>
-      <span>© {{ site.time | date: '%Y' }} ichub · <span data-i="nonprofit">sito personale senza finalità commerciali</span></span></div>
+    <div><div class="brand-foot"><img src="/assets/mark.png" alt="" width="92" height="60"><span class="wm">Innovation<b>Consulting</b>HUB</span></div>
+      <span>© {{ site.time | date: '%Y' }} ichub · <span data-i="nonprofit">{{ c.nonprofit }}</span></span></div>
     <div class="fl">
       <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       <a href="/blog/">Blog</a>
       <a href="/blog/feed.xml">RSS</a>
-      <a href="/note-legali/" data-i="legal">Note legali</a>
-      <a href="/privacy/" data-i="priv">Privacy</a>
+      <a href="/note-legali/" data-i="legal">{{ c.legal }}</a>
+      <a href="/privacy/" data-i="priv">{{ c.priv }}</a>
     </div>
   </div>
 </footer>
+<script type="application/json" id="testi">{{ site.data.testi.comune | jsonify | replace: "</", "<\/" }}</script>
 <script src="/assets/js/site.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

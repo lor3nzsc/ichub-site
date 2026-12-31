@@ -1,0 +1,42 @@
+# Dopo ogni pubblicazione avvisa Bing e gli altri motori che usano IndexNow
+# (Yandex, Seznam, Naver...) delle pagine cambiate. Google non lo usa: legge la sitemap.
+# La chiave è pubblica per definizione: deve essere leggibile sul sito.
+name: IndexNow
+on: page_build
+permissions:
+  contents: read
+jobs:
+  avvisa:
+    if: github.event.build.status == 'built'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.build.commit }}
+          fetch-depth: 2
+      - name: Invia le pagine cambiate
+        env:
+          KEY: 25e4bf663917ecea61d556072713e31c
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, urllib.request
+          site = "https://www.ichub.it"
+          key = os.environ["KEY"]
+          changed = subprocess.check_output(["git", "diff", "--name-only", "HEAD^", "HEAD"], text=True).split("\n")
+          urls = set()
+          for f in changed:
+              m = re.fullmatch(r"_posts/(\d{4})-(\d\d)-\d\d-(.+)\.(?:md|markdown|html)", f)
+              if m:
+                  urls |= {f"{site}/blog/{m[1]}/{m[2]}/{m[3]}/", f"{site}/blog/", f"{site}/", f"{site}/en/"}
+              elif f in ("_data/testi.yml", "_includes/home.html", "index.html", "en/index.html"):
+                  urls |= {f"{site}/", f"{site}/en/"}
+              elif f == "blog/index.html":
+                  urls.add(f"{site}/blog/")
+          if not urls:
+              print("Nessuna pagina da segnalare."); raise SystemExit
+          body = json.dumps({"host": "www.ichub.it", "key": key, "keyLocation": f"{site}/{key}.txt", "urlList": sorted(urls)}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print(r.status, *sorted(urls), sep="\n")
+          PY

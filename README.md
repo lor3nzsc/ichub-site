@@ -33,6 +33,12 @@ Questo repository è pubblico: carica un articolo in **`_posts`** solo il giorno
 
 La sezione non incorpora script di Instagram, quindi non servono banner cookie.
 
+### Farsi trovare sui motori di ricerca
+
+- Ogni articolo ha bisogno di un titolo chiaro e di una `description` di una o due frasi: sono il testo che compare su Google. Se correggi un articolo già uscito aggiungi `last_modified_at: AAAA-MM-GG`.
+- La sitemap si aggiorna da sola. Dopo ogni pubblicazione il flusso **IndexNow** avvisa Bing e gli altri motori che lo usano; Google legge la sitemap.
+- La home ha due indirizzi, `/` in italiano e `/en/` in inglese. I testi di entrambe sono in **`_data/testi.yml`**. Quando li cambi, aggiorna `last_modified_at` in `index.html` e `en/index.html`.
+
 ### In alternativa
 
 Scrivi l'articolo dove preferisci (Notion, Word, una mail) e chiedi a Claude di pubblicarlo.
@@ -73,6 +79,8 @@ Write the article wherever you like and ask Claude to publish it.
 | `_data/instagram.yml` | vetrina Instagram |
 | `_config.yml` | impostazioni (Instagram, articoli in home) |
 | `assets/blog/`, `assets/instagram/` | immagini |
+| `favicon.*`, `apple-touch-icon.png`, `assets/logo.png` | icone e logo per browser e motori di ricerca |
 | `assets/home/` | immagini della home e copertina predefinita degli articoli (`blog.jpg`) |
-| `index.html`, `blog/`, `note-legali.html`, `privacy.html` | pagine |
+| `_data/testi.yml` | testi della home, del menu e del piè di pagina, in italiano e in inglese |
+| `index.html`, `en/`, `blog/`, `note-legali.html`, `privacy.html` | pagine |
 | `_layouts/`, `_includes/`, `assets/css/`, `assets/js/` | grafica e funzionamento: non serve toccarli |
