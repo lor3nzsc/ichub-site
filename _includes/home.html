@@ -1,0 +1,125 @@
+{%- assign l = page.lang | default: "it" | slice: 0, 2 -%}
+{%- assign t = site.data.testi.home[l] -%}
+  <div class="hero">
+    <picture>
+      <source media="(max-width:760px)" srcset="/assets/home/apertura-m.jpg">
+      <img class="hero-img" src="/assets/home/apertura.jpg" width="1920" height="1080" alt="" fetchpriority="high">
+    </picture>
+    <div class="wrap hero-t">
+      <h1>{{ t.h1 }}</h1>
+      <p class="lead">{{ t.lead }}</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#blog"><span>{{ t.ctablog }}</span></a>
+        <a class="btn btn-g" href="#collabora"><span>{{ t.cta2 }}</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section id="missione" class="mission">
+    <div class="wrap">
+      <h2>{{ t.h2m }}</h2>
+      <p class="state">{{ t.m1 }}</p>
+      <p class="state-n">{{ t.m2 }}</p>
+      <dl>
+        <div><dt>{{ t.v1h }}</dt><dd>{{ t.v1p }}</dd></div>
+        <div><dt>{{ t.v2h }}</dt><dd>{{ t.v2p }}</dd></div>
+        <div><dt>{{ t.v3h }}</dt><dd>{{ t.v3p }}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>{{ t.h2d }}</h2>
+          <p class="sub">{{ t.s2h }}</p>
+        </div>
+        <a class="btn btn-g" href="/blog/"><span>{{ t.allposts }}</span></a>
+      </div>
+      {% if site.posts.size > 0 %}
+      <div class="posts">
+        {% for post in site.posts limit: site.home_posts %}{% include post-card.html post=post brief=true %}{% endfor %}
+      </div>
+      {% else %}
+      <div class="empty"><span>{{ t.noposts }}</span></div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section id="contenuti">
+    <div class="wrap">
+      <div class="offset">
+       <div>
+        <div class="intro">
+          <h2>{{ t.h2a }}</h2>
+          <p class="sub">{{ t.s2a }}</p>
+        </div>
+        <article>
+          <img src="/assets/home/esperienze-720.jpg" srcset="/assets/home/esperienze-720.jpg 720w, /assets/home/esperienze.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="1000" alt="" loading="lazy">
+          <h3>{{ t.c1h }}</h3>
+          <p>{{ t.c1p }}</p>
+        </article>
+        <article>
+          <img src="/assets/home/idee-720.jpg" srcset="/assets/home/idee-720.jpg 720w, /assets/home/idee.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="1000" alt="" loading="lazy">
+          <h3>{{ t.c2h }}</h3>
+          <p>{{ t.c2p }}</p>
+        </article>
+       </div>
+       <div>
+        <article>
+          <img src="/assets/home/sperimentazioni-720.jpg" srcset="/assets/home/sperimentazioni-720.jpg 720w, /assets/home/sperimentazioni.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="1000" alt="" loading="lazy">
+          <h3>{{ t.c3h }}</h3>
+          <p>{{ t.c3p }}</p>
+        </article>
+        <article>
+          <img src="/assets/home/collaborazioni-720.jpg" srcset="/assets/home/collaborazioni-720.jpg 720w, /assets/home/collaborazioni.jpg 1200w" sizes="(max-width:760px) 92vw, 570px" width="1200" height="1000" alt="" loading="lazy">
+          <h3>{{ t.c4h }}</h3>
+          <p>{{ t.c4p }}</p>
+        </article>
+       </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ambiti" class="fields">
+    <div class="wrap"><h2>{{ t.h2b }}</h2></div>
+    <div class="split">
+      <article>
+        <img src="/assets/home/trasformazione-720.jpg" srcset="/assets/home/trasformazione-720.jpg 720w, /assets/home/trasformazione.jpg 1200w" sizes="(max-width:760px) 100vw, 50vw" width="1200" height="1000" alt="" loading="lazy">
+        <div>
+          <h3>{{ t.t1h }}</h3>
+          <p>{{ t.t1p }}</p>
+        </div>
+      </article>
+      <article>
+        <img src="/assets/home/integrazione-720.jpg" srcset="/assets/home/integrazione-720.jpg 720w, /assets/home/integrazione.jpg 1200w" sizes="(max-width:760px) 100vw, 50vw" width="1200" height="1000" alt="" loading="lazy">
+        <div>
+          <h3>{{ t.t2h }}</h3>
+          <p>{{ t.t2p }}</p>
+        </div>
+      </article>
+    </div>
+    <div class="wrap">
+      <p class="state">{{ t.t3p }}</p>
+      <dl class="eco">
+        <div><dt>SAP</dt><dd>{{ t.e1p }}</dd></div>
+        <div><dt>Microsoft</dt><dd>{{ t.e2p }}</dd></div>
+        <div><dt>Google</dt><dd>{{ t.e3p }}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="collabora" class="join">
+    <img src="/assets/home/partecipa.jpg" srcset="/assets/home/partecipa-800.jpg 800w, /assets/home/partecipa.jpg 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy">
+    <div class="wrap">
+      <h2>{{ t.h2c }}</h2>
+      <p class="sub">{{ t.s2c }}</p>
+      <div class="cta"><a class="btn btn-p" href="mailto:{{ site.email }}?subject=ICHUB"><span>{{ t.cta3 }}</span></a>
+      <a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+    </div>
+  </section>
+
+  {% include instagram.html %}
+
+  <div class="wrap"><p class="ai-note">{{ t.ainote }}</p></div>

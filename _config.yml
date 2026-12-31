@@ -24,6 +24,13 @@ instagram_username: "lorenzos_innovationconsulting"
 # Quanti articoli mostrare in home
 home_posts: 3
 
+# ---- Motori di ricerca -------------------------------------
+logo: /assets/logo.png
+social:
+  name: ichub
+  links:
+    - https://www.instagram.com/lorenzos_innovationconsulting/
+
 # ---- Impostazioni tecniche (non serve toccarle) ------------
 permalink: /blog/:year/:month/:title/
 timezone: Europe/Rome
@@ -40,9 +47,11 @@ feed:
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
+  - scope: { path: "", type: pages }
+    values:
+      image: { path: /assets/og.jpg, width: 1200, height: 630, alt: "ichub, Innovation Consulting HUB" }
+  - scope: { path: "google161af55a3a66dde3.html" }
+    values: { sitemap: false }
 exclude:
   - README.md
   - _templates
-
-twitter:
-  card: summary_large_image

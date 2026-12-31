@@ -36,12 +36,12 @@ nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .links a:hover::after{width:100%}
 .nav-r{display:flex;align-items:center;gap:1rem}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-family:var(--mono);font-size:.75rem}
-.lang button{background:none;border:0;color:var(--mute);padding:.35rem .7rem;cursor:pointer}
-.lang button.on{background:rgba(125,176,255,.12);color:var(--cyan)}
+.lang button,.lang a{background:none;border:0;color:var(--mute);padding:.35rem .7rem;cursor:pointer}
+.lang button.on,.lang a.on{background:rgba(125,176,255,.12);color:var(--cyan)}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;cursor:pointer;transition:transform 160ms var(--ease-out),box-shadow 200ms ease,border-color 200ms ease;border:0}
-.btn:active,.chip:active,.burger:active,.lang button:active{transform:scale(.97)}
+.btn:active,.chip:active,.burger:active,.lang button:active,.lang a:active{transform:scale(.97)}
 .btn-p{background:var(--grad);color:#05070f;box-shadow:0 0 0 0 rgba(125,176,255,.5)}
 
 .btn-g{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.02)}
@@ -174,7 +174,7 @@ body.inner main{padding-top:110px}
 .legal h2{font-size:1.2rem;margin:2.4rem 0 .7rem;letter-spacing:-.01em}
 .legal p,.legal li{color:#c4cae6}.legal p+p{margin-top:.9rem}.legal a{color:var(--cyan)}
 .legal .box{border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.4rem;background:rgba(12,17,36,.6);margin:1rem 0}
-[data-lang]{display:none}[data-lang].show{display:block}
+[data-lang]{display:none}[data-lang].show,html:lang(it) [data-lang="it"]{display:block}
 
 .nf{min-height:70vh;display:grid;place-items:center;text-align:center}
 .nf h1{font-size:clamp(6rem,18vw,12rem);line-height:1;font-weight:800;letter-spacing:-.04em}
@@ -193,7 +193,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offse
   .burger{display:flex}
   .links.open{display:flex;flex-direction:column;gap:0;position:absolute;top:72px;left:0;right:0;padding:.5rem 4vw 1rem;background:rgba(5,7,15,.97);border-bottom:1px solid var(--line);font-size:1.05rem}
   .links.open a{padding:.85rem 0}
-  .lang button{min-width:44px;min-height:44px}
+  .lang button,.lang a{min-width:44px;min-height:44px}
+  .lang a{display:grid;place-items:center}
   footer .fl{flex-wrap:wrap}
   footer .fl a,.rss a{display:inline-block;padding:.7rem 0}
   .chip{min-height:44px}
