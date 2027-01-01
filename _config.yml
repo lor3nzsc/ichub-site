@@ -30,8 +30,8 @@ home_posts: 3
 # Finché resta vuoto il sito non raccoglie nulla e la pagina privacy
 # lo dichiara; quando lo compili la privacy si aggiorna da sola.
 # Nello stesso momento aggiorna la data, nei due formati.
-goatcounter: ""
-goatcounter_dal: { it: "", en: "" }
+goatcounter: "ichub"
+goatcounter_dal: { it: "2 gennaio 2027", en: "2 January 2027" }
 
 # ---- Motori di ricerca -------------------------------------
 logo: /assets/logo.png
