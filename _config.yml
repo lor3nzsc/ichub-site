@@ -18,7 +18,7 @@ author:
 # ---- Instagram ---------------------------------------------
 # Scrivi qui il nome utente, senza @ (esempio: mio_profilo).
 # Finché resta vuoto, il sito mostra "profilo in arrivo".
-instagram_username: "lorenzos_innovationconsulting"
+instagram_username: "lorenzo.ichub"
 
 # ---- Blog --------------------------------------------------
 # Quanti articoli mostrare in home
@@ -38,7 +38,7 @@ logo: /assets/logo.png
 social:
   name: ichub
   links:
-    - https://www.instagram.com/lorenzos_innovationconsulting/
+    - https://www.instagram.com/lorenzo.ichub/
 
 # ---- Impostazioni tecniche (non serve toccarle) ------------
 permalink: /blog/:year/:month/:title/
