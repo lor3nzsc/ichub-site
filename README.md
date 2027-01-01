@@ -39,6 +39,16 @@ La sezione non incorpora script di Instagram, quindi non servono banner cookie.
 - La sitemap si aggiorna da sola. Dopo ogni pubblicazione il flusso **IndexNow** avvisa Bing e gli altri motori che lo usano; Google legge la sitemap.
 - La home ha due indirizzi, `/` in italiano e `/en/` in inglese. I testi di entrambe sono in **`_data/testi.yml`**. Quando li cambi, aggiorna `last_modified_at` in `index.html` e `en/index.html`.
 
+### Statistiche di visita
+
+Il sito usa GoatCounter, senza cookie, solo se in **`_config.yml`** è compilato `goatcounter`. Con il campo vuoto non parte nulla.
+
+1. Iscriviti gratis su https://www.goatcounter.com/signup e scegli un codice, per esempio `ichub`.
+2. In **`_config.yml`** scrivi il codice in `goatcounter` e la data in `goatcounter_dal`, per esempio `{ it: "10 gennaio 2027", en: "10 January 2027" }`. La pagina privacy cambia da sola.
+3. Per non contare le tue visite apri la pagina privacy e premi **Non contare le mie visite**, su ogni dispositivo che usi.
+
+Nei link da Instagram aggiungi la campagna, per esempio `https://www.ichub.it/?utm_source=instagram&utm_campaign=profilo`: nel pannello vedi quante visite arrivano da lì.
+
 ### In alternativa
 
 Scrivi l'articolo dove preferisci (Notion, Word, una mail) e chiedi a Claude di pubblicarlo.

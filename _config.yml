@@ -24,6 +24,15 @@ instagram_username: "lorenzos_innovationconsulting"
 # Quanti articoli mostrare in home
 home_posts: 3
 
+# ---- Statistiche di visita (GoatCounter) -------------------
+# Scrivi qui il codice scelto all'iscrizione: se il pannello è
+# https://esempio.goatcounter.com il codice è "esempio".
+# Finché resta vuoto il sito non raccoglie nulla e la pagina privacy
+# lo dichiara; quando lo compili la privacy si aggiorna da sola.
+# Nello stesso momento aggiorna la data, nei due formati.
+goatcounter: "ichub"
+goatcounter_dal: { it: "2 gennaio 2027", en: "2 January 2027" }
+
 # ---- Motori di ricerca -------------------------------------
 logo: /assets/logo.png
 social:
